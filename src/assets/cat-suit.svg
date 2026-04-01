@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title desc">
+  <title id="title">Cat in suit</title>
+  <desc id="desc">A cat wearing a business suit.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef3ff"/>
+      <stop offset="100%" stop-color="#d9e4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg)"/>
+  <rect x="180" y="190" width="240" height="180" rx="18" fill="#2b3340"/>
+  <path d="M300 210 L240 360 H360 Z" fill="#f7f7f7"/>
+  <rect x="286" y="245" width="28" height="72" rx="8" fill="#1f5b9d"/>
+  <circle cx="300" cy="146" r="78" fill="#f2d1b0"/>
+  <path d="M238 104 L208 54 L268 80 Z" fill="#f2d1b0"/>
+  <path d="M362 104 L392 54 L332 80 Z" fill="#f2d1b0"/>
+  <circle cx="268" cy="144" r="8" fill="#222"/>
+  <circle cx="332" cy="144" r="8" fill="#222"/>
+  <ellipse cx="300" cy="170" rx="18" ry="12" fill="#dfb38d"/>
+  <path d="M286 182 Q300 194 314 182" fill="none" stroke="#754a2e" stroke-width="4" stroke-linecap="round"/>
+  <line x1="220" y1="160" x2="264" y2="164" stroke="#754a2e" stroke-width="3"/>
+  <line x1="336" y1="164" x2="380" y2="160" stroke="#754a2e" stroke-width="3"/>
+  <line x1="220" y1="175" x2="264" y2="172" stroke="#754a2e" stroke-width="3"/>
+  <line x1="336" y1="172" x2="380" y2="175" stroke="#754a2e" stroke-width="3"/>
+</svg>

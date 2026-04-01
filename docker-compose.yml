@@ -1,0 +1,9 @@
+services:
+  flora-islop:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flora-islop
+    ports:
+      - "8080:80"
+    restart: unless-stopped
