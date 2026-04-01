@@ -160,25 +160,27 @@ button.ghost {
 }
 
 .scare-backdrop {
-  background: radial-gradient(circle at 50% 10%, rgba(239, 68, 68, 0.18), rgba(0, 0, 0, 0.85));
+  background: rgba(9, 18, 33, 0.76);
 }
 
 .scare-popup {
   position: relative;
-  width: 95vw;
-  height: 95vh;
+  width: 100vw;
+  height: 100vh;
   max-width: none;
   max-height: none;
   padding: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #12070b, #1e0a0e 48%, #12070b);
-  border-color: #7f1d1d;
-  color: #fee2e2;
-  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.25), 0 0 32px rgba(220, 38, 38, 0.45);
-  animation: scarePulse 0.9s ease-in-out infinite alternate;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
 }
 
 .scare-media-wrap {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
@@ -190,6 +192,8 @@ button.ghost {
   border-radius: 0;
   border: 0;
   box-shadow: none;
+  filter: saturate(0.65) brightness(0.42) blur(2px);
+  transform: scale(1.03);
 }
 
 .scare-loading {
@@ -221,13 +225,15 @@ button.ghost {
 
 .scare-eyes {
   position: absolute;
-  top: 1rem;
+  top: 8vh;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
-  font: 700 2.4rem/1 var(--font-heading);
-  letter-spacing: 0.2rem;
-  text-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+  opacity: 0.45;
+  font: 700 2.4rem/1 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 0.26rem;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 0 20px rgba(248, 113, 113, 0.45);
 }
 
 .scare-close {
@@ -237,6 +243,208 @@ button.ghost {
   border-color: rgba(254, 242, 242, 0.7);
   background: rgba(15, 23, 42, 0.75);
   color: #fee2e2;
+}
+
+.ghost-error-window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(540px, calc(100% - 2rem));
+  border-radius: 10px;
+  border: 1px solid #0b0b0b;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  background: #f3f3f3;
+  color: #111827;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ghost-error-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 42px;
+  padding: 0.4rem 0.45rem 0.4rem 0.75rem;
+  background: linear-gradient(180deg, #1774e6, #0b63ce);
+  color: #fff;
+}
+
+.ghost-error-title-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ghost-error-caption-icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fdfdfd, #dbeafe);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.2);
+}
+
+.ghost-error-caption-icon-warning {
+  background: linear-gradient(180deg, #fde68a, #f59e0b);
+}
+
+.ghost-error-caption-icon-error {
+  background: linear-gradient(180deg, #fda4af, #dc2626);
+}
+
+.ghost-error-caption-icon-shield {
+  background: linear-gradient(180deg, #bfdbfe, #2563eb);
+}
+
+.ghost-error-app,
+.ghost-error-detail {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.ghost-error-app {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.ghost-error-body {
+  padding: 1.25rem 1.35rem 0.9rem;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.ghost-error-copy {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.ghost-error-copy h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: #111827;
+}
+
+.ghost-error-icon {
+  width: 42px;
+  height: 42px;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.ghost-error-icon-error {
+  background: radial-gradient(circle at 35% 35%, #fca5a5, #dc2626 70%);
+}
+
+.ghost-error-icon-warning {
+  background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b 72%);
+  color: #422006;
+}
+
+.ghost-error-icon-info {
+  background: radial-gradient(circle at 35% 35%, #bfdbfe, #2563eb 72%);
+}
+
+.ghost-error-icon-shield {
+  background: radial-gradient(circle at 35% 35%, #93c5fd, #1d4ed8 72%);
+}
+
+.ghost-error-message {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #1f2937;
+}
+
+.ghost-error-detail {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+.ghost-error-actions {
+  display: flex;
+  justify-content: end;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid #d1d5db;
+  background: #ececec;
+}
+
+.ghost-error-actions button {
+  min-width: 116px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #8f8f8f;
+  background: linear-gradient(180deg, #ffffff, #e8e8e8);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  color: #111827;
+  font: 400 0.92rem/1.2 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ghost-error-actions button:hover {
+  filter: none;
+  transform: none;
+  background: linear-gradient(180deg, #ffffff, #dddddd);
+}
+
+.ghost-error-actions .ghost {
+  background: linear-gradient(180deg, #f6f6f6, #dddddd);
+}
+
+.ghost-error-x {
+  width: 44px;
+  min-width: 44px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+  font: 400 1rem/1 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ghost-error-x:hover {
+  filter: none;
+  transform: none;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ghost-error-x span {
+  display: inline-block;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .ghost-error-window {
+    width: min(94vw, 540px);
+  }
+
+  .ghost-error-body {
+    grid-template-columns: 1fr;
+  }
+
+  .ghost-error-icon {
+    margin-bottom: 0.3rem;
+  }
+
+  .ghost-error-actions {
+    flex-wrap: wrap;
+  }
+
+  .ghost-error-actions button {
+    flex: 1 1 140px;
+  }
 }
 
 .dashboard {
@@ -693,5 +901,24 @@ button.ghost {
   .full-card,
   .modal-card {
     border-radius: 14px;
+  }
+
+  .ghost-error-window {
+    width: min(100%, calc(100% - 1.5rem));
+  }
+
+  .ghost-error-titlebar,
+  .ghost-error-body,
+  .ghost-error-actions {
+    padding-inline: 0.85rem;
+  }
+
+  .ghost-error-actions {
+    justify-content: stretch;
+    flex-direction: column;
+  }
+
+  .ghost-error-actions button {
+    width: 100%;
   }
 }
